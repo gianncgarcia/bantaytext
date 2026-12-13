@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1616" />
+    <meta name="description" content="BantayText checks suspicious messages privately on your device." />
+    <title>BantayText — Check before you click</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-name">BantayText</div>
+            <div class="brand-kicker">Private by design</div>
+          </div>
+        </div>
+
+        <div class="device-status">
+          <span class="status-dot"></span>
+          <span>On-device mode</span>
+          <span class="status-lock" aria-hidden="true">⌁</span>
+        </div>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="scan" type="button">
+            <span class="nav-icon">✦</span><span>New scan</span><span class="nav-arrow">↗</span>
+          </button>
+          <button class="nav-item" data-view="history" type="button">
+            <span class="nav-icon">◷</span><span>Scan history</span><span class="nav-count" id="historyCount">0</span>
+          </button>
+          <button class="nav-item" data-view="learn" type="button">
+            <span class="nav-icon">?</span><span>How it works</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <div class="privacy-icon">✦</div>
+            <div>
+              <strong>Your messages stay here.</strong>
+              <p>No account. No uploads. No cloud required.</p>
+            </div>
+          </div>
+          <div class="sidebar-footnote">LOCAL AI LAB <span>•</span> 2026</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>BantayText</span><b>/</b><span id="breadcrumbCurrent">New scan</span></div>
+          <div class="topbar-actions">
+            <span class="offline-pill"><i></i> Works offline</span>
+            <button class="icon-button" id="clearAllButton" type="button" title="Start a new scan" aria-label="Start a new scan">＋</button>
+          </div>
+        </header>
+
+        <section class="view active" id="scanView" data-view-panel="scan">
+          <div class="hero-row">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> A second pair of eyes</div>
+              <h1>Check before<br /><em>you click.</em></h1>
+              <p>Drop in a message, screenshot, or link. BantayText looks for the signals scammers use — privately, right on your device.</p>
+            </div>
+            <div class="hero-note">
+              <div class="note-stamp">LOCAL<br />FIRST</div>
+              <p>Built for the moment<br />the cloud disappears.</p>
+            </div>
+          </div>
+
+          <div class="scan-grid">
+            <section class="panel scan-panel" aria-labelledby="scanTitle">
+              <div class="panel-heading">
+                <div>
+                  <div class="panel-label">01 / INPUT</div>
+                  <h2 id="scanTitle">What did you receive?</h2>
+                </div>
+                <button class="text-button" id="clearButton" type="button">Clear</button>
+              </div>
+
+              <div class="sample-row" aria-label="Try a sample message">
+                <span>Try a sample</span>
+                <button type="button" data-sample="bank">Bank alert</button>
+                <button type="button" data-sample="delivery">Delivery</button>
+                <button type="button" data-sample="job">Job offer</button>
+              </div>
+
+              <label class="message-label" for="messageInput">Paste the message text</label>
+              <div class="textarea-wrap">
+                <textarea id="messageInput" maxlength="5000" spellcheck="true" placeholder="Paste an SMS, email, or chat message here…"></textarea>
+                <div class="textarea-meta"><span id="inputState">Ready when you are</span><span id="charCount">0 / 5,000</span></div>
+              </div>
+
+              <div class="upload-divider"><span>or add a screenshot</span></div>
+              <label class="dropzone" id="dropzone" for="attachmentInput" tabindex="0">
+                <input id="attachmentInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+                <span class="upload-icon">↥</span>
+                <span><strong>Drop or paste an image</strong> · Ctrl+V / ⌘V · or <span class="browse-link">browse your device</span></span>
+                <small>PNG, JPG, WEBP, or GIF · up to 8 MB</small>
+              </label>
+              <div class="attachment-preview" id="attachmentPreview" hidden>
+                <img id="attachmentImage" alt="Selected message screenshot preview" />
+                <div class="attachment-info"><strong id="attachmentName">Screenshot attached</strong><span id="attachmentMeta"></span><small>Paste the visible message above for offline analysis.</small></div>
+                <button class="remove-attachment" id="removeAttachment" type="button" aria-label="Remove screenshot">×</button>
+              </div>
+
+              <div class="scan-footer">
+                <div class="privacy-micro"><span>⌁</span> Analyzed locally. Nothing leaves this device.</div>
+                <button class="primary-button" id="analyzeButton" type="button"><span>Analyze locally</span><span class="button-arrow">→</span></button>
+              </div>
+              <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+            </section>
+
+            <section class="panel first-look" id="firstLook" aria-label="Scan preview">
+              <div class="first-look-top"><span class="panel-label">02 / RESULT</span><span class="ghost-chip">WAITING FOR INPUT</span></div>
+              <div class="empty-illustration" aria-hidden="true">
+                <div class="signal-orbit orbit-one"></div><div class="signal-orbit orbit-two"></div><div class="signal-core">?</div>
+              </div>
+              <h2>Your result will<br /><em>appear here.</em></h2>
+              <p>We’ll show the risk level, the exact signals we found, and the safest next step.</p>
+              <div class="mini-steps">
+                <div><span>01</span><p>Read the message</p></div>
+                <div><span>02</span><p>Find risky signals</p></div>
+                <div><span>03</span><p>Suggest your next move</p></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel result-panel" id="resultPanel" hidden aria-live="polite"></section>
+        </section>
+
+        <section class="view" id="historyView" data-view-panel="history">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Your private log</div><h1>Scan <em>history.</em></h1><p>Recent checks live only in this browser. Clear them whenever you want.</p></div><button class="secondary-button" id="clearHistoryButton" type="button">Clear history</button></div>
+          <section class="panel history-panel"><div class="history-toolbar"><span id="historySummary">0 saved scans</span><span class="local-note">Stored locally on this device</span></div><div id="historyList" class="history-list"></div></section>
+        </section>
+
+        <section class="view" id="learnView" data-view-panel="learn">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Small signals, better decisions</div><h1>How it <em>works.</em></h1><p>BantayText is designed to slow down the moment that scammers try to rush.</p></div></div>
+          <div class="learn-grid">
+            <article class="learn-card"><div class="learn-number">01</div><div class="learn-symbol">⌁</div><h2>Read locally</h2><p>Your text is analyzed inside this app. Screenshots are previewed on your device, and nothing is uploaded.</p></article>
+            <article class="learn-card accent-card"><div class="learn-number">02</div><div class="learn-symbol">✦</div><h2>Spot the pattern</h2><p>A small text model compares wording with scam and everyday-message examples. It works alongside visible checks for urgency, credentials, payments, and links.</p></article>
+            <article class="learn-card"><div class="learn-number">03</div><div class="learn-symbol">→</div><h2>Choose your next move</h2><p>Instead of a mysterious score, you get plain-language evidence and a short, practical safety checklist.</p></article>
+          </div>
+          <section class="panel architecture-panel"><div class="arch-copy"><div class="panel-label">THE LOCAL PROMISE</div><h2>Useful even when<br /><em>the signal is gone.</em></h2><p>The bundled text model and signal checks run in this browser without an account, internet connection, or cloud AI API. The model is a lightweight prototype; its scores are guidance, not proof.</p></div><div class="arch-flow"><div><span>01</span><strong>Your message</strong><small>Text or screenshot</small></div><i>→</i><div><span>02</span><strong>Local model + signals</strong><small>Private analysis</small></div><i>→</i><div><span>03</span><strong>Clear action</strong><small>Safer next step</small></div></div></section>
+        </section>
+
+        <footer class="main-footer"><span>BantayText / Local AI prototype</span><span>Made to pause the rush.</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

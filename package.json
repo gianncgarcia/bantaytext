@@ -1,0 +1,10 @@
+{
+  "name": "bantaytext",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BantayText — a private, offline-first scam message detector.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}
